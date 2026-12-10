@@ -10,11 +10,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Remove="Resources\Sales_Stock.xml" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Content Include="Resources\Sales_Stock.xml">
+    <Content Include="Resources\Sales_Stock_Test.xml">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
