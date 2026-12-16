@@ -11,7 +11,7 @@ while (true)
     {
         case MenuOption.QuantityProductsInStock:
             var reader = new ReportHelper();
-            reader.PrintProductsInStock();
+            reader.PrintProductsInStock(Console.Out);
             break;
 
         case MenuOption.TotalSalesValueProductsStock:

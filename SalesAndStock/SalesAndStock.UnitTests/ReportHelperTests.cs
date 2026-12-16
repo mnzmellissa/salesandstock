@@ -1,4 +1,5 @@
 using System.Xml.Linq;
+using System.Text.RegularExpressions;
 
 namespace SalesAndStock.UnitTests
 {
@@ -29,7 +30,7 @@ namespace SalesAndStock.UnitTests
         }
 
         [Test]
-        public void WhenPrintProductsInStockShouldPickUpMostRecentProducts()
+        public void WhenGetProductsShouldPickUpMostRecentProducts()
         {
             var products = _reportHelper.GetProducts(_document);
 
@@ -47,13 +48,27 @@ namespace SalesAndStock.UnitTests
         [Test]
         public void WhenPrintProductsInStockShouldPrintTitle()
         {
-            Assert.Fail("In development...");
+            var writer = new StringWriter();
+
+            _reportHelper.PrintProductsInStock(writer);
+
+            var output = writer.ToString();
+
+            Assert.That(output, Does.Contain("Name"));
+            Assert.That(output, Does.Contain("Quantity"));
         }
 
         [Test]
         public void WhenPrintProductsInStockShouldPrintProductsData()
         {
-            Assert.Fail("In development...");
+            var writer = new StringWriter();
+
+            _reportHelper.PrintProductsInStock(writer);
+
+            string output = writer.ToString();
+            Assert.That(Regex.IsMatch(output, "Mouse.*2"), "it was expected 2 Mouses in stock");
+            Assert.That(Regex.IsMatch(output, "Cadeira.*9"), "it was expected 9 Cadeira in stock");
+            Assert.That(Regex.IsMatch(output, "Carregador de Notebook Dell.*3"), "it was expected 3 Carregador de Notebook Dell");
         }
     }
 }
