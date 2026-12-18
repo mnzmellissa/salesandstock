@@ -1,24 +1,25 @@
-using System.Xml.Linq;
 using System.Text.RegularExpressions;
+using System.Xml.Linq;
+using SalesAndStock.Strategy;
 
-namespace SalesAndStock.UnitTests
+namespace SalesAndStock.UnitTests.Strategy
 {
-    public class ReportHelperTests
+    public class ReportProductsStockTests
     {
-        private ReportHelper _reportHelper;
+        private ReportProductsStock _reportPrinter;
         private XDocument _document;
         
         [SetUp]
         public void Setup()
         {
-            _reportHelper = new ReportHelper();
+            _reportPrinter = new ReportProductsStock();
             _document = XDocument.Load(@"Resources\Sales_Stock_Test.xml");
         }
 
         [Test]
         public void WhenGetProductsShouldReturnProducts()
         {
-            var products = _reportHelper.GetProducts(_document).ToList();
+            var products = _reportPrinter.GetProducts(_document).ToList();
 
             var mouse = products.ElementAt(0);
             Assert.That(mouse?.Element("Name")?.Value ?? "", Is.EqualTo("Mouse"));
@@ -32,7 +33,7 @@ namespace SalesAndStock.UnitTests
         [Test]
         public void WhenGetProductsShouldPickUpMostRecentProducts()
         {
-            var products = _reportHelper.GetProducts(_document);
+            var products = _reportPrinter.GetProducts(_document);
 
             var mouse = products.First(x =>
                 x?.Element("Name")?.Value == "Mouse");
@@ -46,11 +47,11 @@ namespace SalesAndStock.UnitTests
         }
 
         [Test]
-        public void WhenPrintProductsInStockShouldPrintTitle()
+        public void WhenPrintShouldPrintTitle()
         {
             var writer = new StringWriter();
 
-            _reportHelper.PrintProductsInStock(writer);
+            _reportPrinter.Print(writer);
 
             var output = writer.ToString();
 
@@ -59,11 +60,11 @@ namespace SalesAndStock.UnitTests
         }
 
         [Test]
-        public void WhenPrintProductsInStockShouldPrintProductsData()
+        public void WhenPrintShouldPrintProductsData()
         {
             var writer = new StringWriter();
 
-            _reportHelper.PrintProductsInStock(writer);
+            _reportPrinter.Print(writer);
 
             string output = writer.ToString();
             Assert.That(Regex.IsMatch(output, "Mouse.*2"), "it was expected 2 Mouses in stock");

@@ -1,4 +1,5 @@
 ﻿using SalesAndStock;
+using SalesAndStock.Strategy;
 
 while (true)
 {
@@ -7,21 +8,9 @@ while (true)
     if (selectedOption == MenuOption.Quit && ConfirmQuit())
         return;
 
-    switch (selectedOption)
-    {
-        case MenuOption.QuantityProductsInStock:
-            var reader = new ReportHelper();
-            reader.PrintProductsInStock(Console.Out);
-            break;
-
-        case MenuOption.TotalSalesValueProductsStock:
-            Console.WriteLine("Total sales value of products in stock report");
-            break;
-
-        default:
-            Console.WriteLine("Invalid option");
-            break;
-    }
+    var resolver = new ReportStrategyResolver();
+    var reportPrinter = resolver.Resolve(selectedOption);
+    reportPrinter.Print(Console.Out);
 
     WaitKeyPressed(selectedOption);
 }
