@@ -1,9 +1,11 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.37111.16 d17.14
+VisualStudioVersion = 17.14.37111.16
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SalesAndStock", "SalesAndStock\SalesAndStock.csproj", "{E85F3646-8972-4CD2-BDE7-193A2D6DD73B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SalesAndStock.UnitTests", "SalesAndStock.UnitTests\SalesAndStock.UnitTests.csproj", "{EC5EBDF4-4058-44B1-8CFA-C75886F3207B}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -15,6 +17,10 @@ Global
 		{E85F3646-8972-4CD2-BDE7-193A2D6DD73B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E85F3646-8972-4CD2-BDE7-193A2D6DD73B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{E85F3646-8972-4CD2-BDE7-193A2D6DD73B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EC5EBDF4-4058-44B1-8CFA-C75886F3207B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EC5EBDF4-4058-44B1-8CFA-C75886F3207B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EC5EBDF4-4058-44B1-8CFA-C75886F3207B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EC5EBDF4-4058-44B1-8CFA-C75886F3207B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
